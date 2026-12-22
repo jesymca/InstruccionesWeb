@@ -59,6 +59,8 @@ Cada módulo contiene las especificaciones exactas. Úsalos como referencia obli
 | **SEO y Marca** | `favicon.svg` (o suministrado), miniaturas Open Graph/Twitter (`1200x630`), metadatos SEO completos | [`05-seo-favicon-y-redes-sociales.md`](./instrucciones/05-seo-favicon-y-redes-sociales.md) |
 | **Multi-Agente** | Delegación clara de responsabilidades para máxima calidad | [`06-delegacion-agentes.md`](./instrucciones/06-delegacion-agentes.md) |
 | **Validación (CLAVE)** | **Playwright**: abrir, inspeccionar DOM/consola/móvil y arreglar todo error estructural | [`07-validacion-playwright-y-qa.md`](./instrucciones/07-validacion-playwright-y-qa.md) |
+| **Rendimiento y a11y** | Core Web Vitals (`LCP < 2.5s`, `CLS < 0.05`), cabeceras de seguridad, páginas `404`/`500`, `site.webmanifest` | [`08-rendimiento-seguridad-y-a11y.md`](./instrucciones/08-rendimiento-seguridad-y-a11y.md) |
+| **Flujo Git** | Ramas `avance`, `main` y `produccion` + **commit y push obligatorio de toda edición** | [`09-flujo-git-y-despliegue.md`](./instrucciones/09-flujo-git-y-despliegue.md) |
 
 ---
 
@@ -70,3 +72,4 @@ Cada módulo contiene las especificaciones exactas. Úsalos como referencia obli
 4. **NO** dupliques lógica: encapsula en clases/servicios (POO) y consulta `CONTEXTO.md` antes de crear archivos nuevos.
 5. **NO** entregues un sitio sin haberlo validado estructuralmente y visualmente (desktop + móvil) con Playwright o inspección equivalente de navegador real.
 6. **NO** rompas tablas o layouts en pantallas pequeñas (`320px` - `430px`): todo debe ser 100% responsive.
+7. **NO** dejes cambios sin respaldar: **haz siempre `git commit` y `git push`** de toda edición en la rama correspondiente (`avance`, `main` o `produccion`).

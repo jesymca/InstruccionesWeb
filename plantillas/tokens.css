@@ -1,0 +1,146 @@
+/* ==========================================================================
+   TOKENS BASE DE DISEÑO Y MOTION — InstruccionesWeb
+   Incluye curvas Emil Kowalski, Scroll Craft, accesibilidad y tablas móviles.
+   ========================================================================== */
+
+:root {
+  /* Paleta base (reemplazar según la gama elegida por el usuario) */
+  --color-fondo: #faf8f5;
+  --color-superficie: #ffffff;
+  --color-texto: #18181b;
+  --color-texto-suave: #52525b;
+  --color-borde: rgba(24, 24, 27, 0.12);
+  --color-acento: #0f766e;
+  --color-acento-contraste: #ffffff;
+
+  /* Curvas físicas de animación (Filosofía Emil Kowalski) */
+  --curva-suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-agil: cubic-bezier(0.16, 1, 0.3, 1);
+  --curva-elastica: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Duraciones reales */
+  --duracion-micro: 160ms;
+  --duracion-media: 280ms;
+  --duracion-entrada: 480ms;
+
+  /* Espaciado y radios */
+  --radio-sm: 6px;
+  --radio-md: 12px;
+  --radio-lg: 18px;
+}
+
+/* Enlace accesible "Saltar al contenido principal" */
+.saltar-contenido {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  padding: 12px 18px;
+  background: var(--color-acento);
+  color: var(--color-acento-contraste);
+  border-radius: var(--radio-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.saltar-contenido:focus {
+  left: 16px;
+  top: 16px;
+}
+
+/* Anillo de foco accesible consistente */
+:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Respuesta táctil física en botones interactivos */
+.boton-tactil {
+  transition:
+    transform var(--duracion-micro) var(--curva-agil),
+    background-color var(--duracion-micro) var(--curva-agil),
+    opacity var(--duracion-micro) var(--curva-agil);
+}
+
+.boton-tactil:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Capas vivas al hacer scroll (Scroll Craft) */
+.revelar-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--duracion-entrada) var(--curva-suave),
+    transform var(--duracion-entrada) var(--curva-suave);
+}
+
+.revelar-scroll.es-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tablas 100% responsive en móviles (< 768px) mediante tarjetas */
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 767px) {
+  .tabla-responsive thead {
+    display: none;
+  }
+
+  .tabla-responsive,
+  .tabla-responsive tbody,
+  .tabla-responsive tr,
+  .tabla-responsive td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabla-responsive tr {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    background: var(--color-superficie);
+  }
+
+  .tabla-responsive td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--color-borde);
+    text-align: right;
+  }
+
+  .tabla-responsive td:last-child {
+    border-bottom: none;
+  }
+
+  .tabla-responsive td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--color-texto-suave);
+    text-align: left;
+  }
+}
+
+/* Respeto obligatorio a usuarios con sensibilidad al movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .revelar-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}

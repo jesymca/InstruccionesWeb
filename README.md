@@ -44,11 +44,18 @@ InstruccionesWeb/
 │   ├── 04-animaciones-kowalski-y-scroll-craft.md # Curvas reales, microinteracciones y capas vivas al hacer scroll
 │   ├── 05-seo-favicon-y-redes-sociales.md     # favicon.svg, miniaturas OG/Social y SEO técnico completo
 │   ├── 06-delegacion-agentes.md               # Cómo dividir el trabajo entre agentes especializados
-│   └── 07-validacion-playwright-y-qa.md       # Verificación real con Playwright, cero errores estructurales
+│   ├── 07-validacion-playwright-y-qa.md       # Verificación real con Playwright, cero errores estructurales
+│   ├── 08-rendimiento-seguridad-y-a11y.md     # Core Web Vitals, seguridad HTTP, accesibilidad y 404/500
+│   └── 09-flujo-git-y-despliegue.md           # Ramas avance/main/produccion + commit y push obligatorios
+├── scripts/
+│   ├── auditar-sitio.mjs            # Script Playwright automático (escritorio + móvil)
+│   └── generar-og.mjs               # Generador automático de miniatura Open Graph 1200x630
 └── plantillas/
     ├── BITACORA.md                  # Plantilla de bitácora del proyecto
     ├── CONTEXTO.md                  # Plantilla de mapa de archivos para ahorrar tokens
     ├── LIMPIEZA_Y_REGLAS.md         # Plantilla de control de deuda técnica y reutilización
+    ├── tokens.css                   # Curvas Emil Kowalski, Scroll Craft y tablas móviles
+    ├── site.webmanifest             # Manifest web listo para personalizar
     └── .env.example                 # Plantilla organizada de variables de entorno
 ```
 

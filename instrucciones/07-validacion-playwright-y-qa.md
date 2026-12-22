@@ -15,7 +15,7 @@ Antes de abrir el navegador:
 
 ## 2. Auditoría en Navegador Real con Playwright
 
-Levanta el servidor local del proyecto y ejecuta una inspección automatizada con **Playwright** (o subagente de navegador) cubriendo **dos viewports obligatorios**:
+Levanta el servidor local del proyecto y ejecuta una inspección automatizada con **Playwright** (puedes usar directamente el script reutilizable [`scripts/auditar-sitio.mjs`](../scripts/auditar-sitio.mjs)) cubriendo **dos viewports obligatorios**:
 - **Escritorio:** `1440 × 900`
 - **Teléfono móvil:** `390 × 844` (y opcionalmente `360 × 800`)
 

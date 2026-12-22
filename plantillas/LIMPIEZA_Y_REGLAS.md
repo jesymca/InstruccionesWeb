@@ -22,4 +22,7 @@
 - [ ] Todos los campos de contraseña tienen icono de ver/ocultar contraseña.
 - [ ] Tablas y menús probados en móvil (`390px`) sin desbordamiento horizontal.
 - [ ] Curvas de animación (*Emil Kowalski*) y capas en scroll (*Scroll Craft*) respetan `prefers-reduced-motion`.
+- [ ] Rendimiento verificado (`LCP < 2.5s`, `CLS < 0.05`), imágenes en `AVIF`/`WebP` y `site.webmanifest` enlazado.
+- [ ] Páginas `404` y `500` diseñadas con la estética del sitio y cabeceras de seguridad configuradas.
 - [ ] Validado en navegador real con **Playwright** (0 errores de consola y 0 errores estructurales).
+- [ ] Cambios guardados con `git commit` (en español) y `git push` en la rama correspondiente (`avance`, `main` o `produccion`).

@@ -23,3 +23,7 @@ Todo sitio web generado bajo estas instrucciones debe aplicar:
 
 ## 4. Delegación Multi-Agente
 Cuando tu entorno soporte subagentes o múltiples agentes, delega según [`instrucciones/06-delegacion-agentes.md`](./instrucciones/06-delegacion-agentes.md). Si trabajas como agente único, ejecuta los roles de forma secuencial y explícita en tu flujo de trabajo.
+
+## 5. Flujo Git Obligatorio (Ramas, Commit y Push)
+- Trabaja con la estructura de tres ramas: **`avance`** (desarrollo), **`main`** (integración estable) y **`produccion`** (publicación).
+- **Toda edición debe terminar con `git commit` (mensaje en español) y `git push`** hacia el repositorio remoto, siguiendo [`instrucciones/09-flujo-git-y-despliegue.md`](./instrucciones/09-flujo-git-y-despliegue.md).
