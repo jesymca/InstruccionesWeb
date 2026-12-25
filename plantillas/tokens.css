@@ -1,17 +1,28 @@
 /* ==========================================================================
-   TOKENS BASE DE DISEÑO Y MOTION — InstruccionesWeb
-   Incluye curvas Emil Kowalski, Scroll Craft, accesibilidad y tablas móviles.
+   TOKENS BASE DE DISEÑO, PALETAS Y COMPONENTES UI — InstruccionesWeb
+   ⚠️ PERSONALIZAR OBLIGATORIAMENTE según la paleta elegida en
+   instrucciones/01-descubrimiento-y-marca.md (no usar verde por defecto).
+   Incluye gama multi-paleta, curvas Emil Kowalski, Scroll Craft,
+   Navigation Drawer (Off-Canvas Slide-over), campo contraseña con ojo y tablas móviles.
    ========================================================================== */
 
 :root {
-  /* Paleta base (reemplazar según la gama elegida por el usuario) */
-  --color-fondo: #faf8f5;
+  /* Paleta base neutra por defecto (Corporativo Cobalto).
+     Activa otra paleta con data-paleta="..." en <html> o reemplaza estos tokens. */
+  --color-fondo: #f8fafc;
   --color-superficie: #ffffff;
-  --color-texto: #18181b;
-  --color-texto-suave: #52525b;
-  --color-borde: rgba(24, 24, 27, 0.12);
-  --color-acento: #0f766e;
+  --color-texto: #0f172a;
+  --color-texto-suave: #475569;
+  --color-borde: rgba(15, 23, 42, 0.12);
+  --color-acento: #1d4ed8;
+  --color-acento-hover: #1e40af;
   --color-acento-contraste: #ffffff;
+  --color-backdrop: rgba(15, 23, 42, 0.56);
+
+  /* Estados semánticos */
+  --color-exito: #15803d;
+  --color-error: #b91c1c;
+  --color-aviso: #b45309;
 
   /* Curvas físicas de animación (Filosofía Emil Kowalski) */
   --curva-suave: cubic-bezier(0.22, 1, 0.36, 1);
@@ -23,11 +34,113 @@
   --duracion-media: 280ms;
   --duracion-entrada: 480ms;
 
-  /* Espaciado y radios */
+  /* Espaciado, radios y capas */
   --radio-sm: 6px;
   --radio-md: 12px;
   --radio-lg: 18px;
+  --ancho-drawer: min(320px, 86vw);
+  --z-drawer: 1000;
+  --z-modal: 1100;
+  --z-toast: 1200;
 }
+
+/* ==========================================================================
+   GAMA DE COLORES CURADA (Evita que todos los sitios salgan iguales)
+   Uso: <html lang="es" data-paleta="editorial-terracota">
+   ========================================================================== */
+
+[data-paleta="editorial-terracota"] {
+  --color-fondo: #faf8f5;
+  --color-superficie: #ffffff;
+  --color-texto: #18181b;
+  --color-texto-suave: #52525b;
+  --color-borde: rgba(24, 24, 27, 0.12);
+  --color-acento: #c85a32;
+  --color-acento-hover: #a84724;
+  --color-acento-contraste: #ffffff;
+}
+
+[data-paleta="corporativo-cobalto"] {
+  --color-fondo: #f8fafc;
+  --color-superficie: #ffffff;
+  --color-texto: #0f172a;
+  --color-texto-suave: #475569;
+  --color-borde: rgba(15, 23, 42, 0.12);
+  --color-acento: #1d4ed8;
+  --color-acento-hover: #1e40af;
+  --color-acento-contraste: #ffffff;
+}
+
+[data-paleta="industrial-ambar"] {
+  --color-fondo: #0b0d10;
+  --color-superficie: #141820;
+  --color-texto: #f3f4f6;
+  --color-texto-suave: #9ca3af;
+  --color-borde: rgba(243, 244, 246, 0.14);
+  --color-acento: #d97706;
+  --color-acento-hover: #f59e0b;
+  --color-acento-contraste: #0b0d10;
+}
+
+[data-paleta="lujo-burdeos"] {
+  --color-fondo: #fbf9f6;
+  --color-superficie: #ffffff;
+  --color-texto: #1f171a;
+  --color-texto-suave: #5c4d52;
+  --color-borde: rgba(31, 23, 26, 0.12);
+  --color-acento: #881337;
+  --color-acento-hover: #6b0f2b;
+  --color-acento-contraste: #ffffff;
+}
+
+[data-paleta="fintech-oceano"] {
+  --color-fondo: #09111e;
+  --color-superficie: #101d32;
+  --color-texto: #f1f5f9;
+  --color-texto-suave: #94a3b8;
+  --color-borde: rgba(241, 245, 249, 0.14);
+  --color-acento: #0284c7;
+  --color-acento-hover: #0369a1;
+  --color-acento-contraste: #ffffff;
+}
+
+[data-paleta="estudio-carmesi"] {
+  --color-fondo: #121215;
+  --color-superficie: #1b1b20;
+  --color-texto: #fafafa;
+  --color-texto-suave: #a1a1aa;
+  --color-borde: rgba(250, 250, 250, 0.14);
+  --color-acento: #e11d48;
+  --color-acento-hover: #be123c;
+  --color-acento-contraste: #ffffff;
+}
+
+[data-paleta="monocromo-suizo"] {
+  --color-fondo: #ffffff;
+  --color-superficie: #f4f4f5;
+  --color-texto: #09090b;
+  --color-texto-suave: #52525b;
+  --color-borde: rgba(9, 9, 11, 0.14);
+  --color-acento: #18181b;
+  --color-acento-hover: #27272a;
+  --color-acento-contraste: #ffffff;
+}
+
+/* Usar únicamente cuando el rubro del proyecto sea botánico, agro o sostenibilidad */
+[data-paleta="botanico-oliva"] {
+  --color-fondo: #f7f7f2;
+  --color-superficie: #ffffff;
+  --color-texto: #1c241e;
+  --color-texto-suave: #4b5a4e;
+  --color-borde: rgba(28, 36, 30, 0.12);
+  --color-acento: #3f6212;
+  --color-acento-hover: #365314;
+  --color-acento-contraste: #ffffff;
+}
+
+/* ==========================================================================
+   ACCESIBILIDAD Y MICROINTERACCIONES BASE
+   ========================================================================== */
 
 /* Enlace accesible "Saltar al contenido principal" */
 .saltar-contenido {
@@ -65,6 +178,212 @@
 .boton-tactil:active:not(:disabled) {
   transform: scale(0.97);
 }
+
+/* ==========================================================================
+   NAVIGATION DRAWER / OFF-CANVAS MENU (SLIDE-OVER CON BACKDROP)
+   ========================================================================== */
+
+body.drawer-abierto {
+  overflow: hidden;
+}
+
+/* Botón disparador Hamburger Menu con área táctil mínima 44x44px */
+.hamburger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  cursor: pointer;
+  transition:
+    transform var(--duracion-micro) var(--curva-agil),
+    background-color var(--duracion-micro) var(--curva-agil);
+}
+
+.hamburger-btn:active {
+  transform: scale(0.96);
+}
+
+/* Fondo oscurecido que cubre el contenido debajo del Slide-over */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background: var(--color-backdrop);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duracion-media) var(--curva-suave);
+}
+
+.drawer-backdrop.es-activo {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Panel deslizante oculto fuera del borde izquierdo por defecto */
+.navigation-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: calc(var(--z-drawer) + 1);
+  width: var(--ancho-drawer);
+  max-width: 100vw;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  border-right: 1px solid var(--color-borde);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform var(--duracion-media) var(--curva-suave),
+    visibility 0s linear var(--duracion-media);
+}
+
+/* Variante derecha si el diseño lo requiere */
+.navigation-drawer--derecha {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--color-borde);
+  transform: translateX(100%);
+}
+
+.navigation-drawer.es-activo {
+  transform: translateX(0);
+  visibility: visible;
+  transition:
+    transform var(--duracion-media) var(--curva-suave),
+    visibility 0s linear 0s;
+}
+
+/* ==========================================================================
+   CAMPO DE CONTRASEÑA CON BOTÓN OBLIGATORIO VER / OCULTAR (OJO)
+   ========================================================================== */
+
+.campo-contrasena {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.campo-contrasena__input {
+  width: 100%;
+  padding-inline-end: 46px;
+}
+
+.campo-contrasena__toggle {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 6px;
+  border: none;
+  border-radius: var(--radio-sm);
+  background: transparent;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition:
+    color var(--duracion-micro) var(--curva-agil),
+    background-color var(--duracion-micro) var(--curva-agil);
+}
+
+.campo-contrasena__toggle:hover {
+  color: var(--color-texto);
+  background: var(--color-borde);
+}
+
+/* ==========================================================================
+   TOASTS Y MODALES ACCESIBLES (REEMPLAZO DE alert/confirm/prompt)
+   ========================================================================== */
+
+.toast-contenedor {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(380px, calc(100vw - 32px));
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radio-md);
+  border: 1px solid var(--color-borde);
+  border-left: 4px solid var(--color-acento);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  animation: toastEntrada var(--duracion-media) var(--curva-agil);
+}
+
+.toast--exito {
+  border-left-color: var(--color-exito);
+}
+
+.toast--error {
+  border-left-color: var(--color-error);
+}
+
+.toast--aviso {
+  border-left-color: var(--color-aviso);
+}
+
+@keyframes toastEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--color-backdrop);
+}
+
+.modal-dialogo {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  border-radius: var(--radio-lg);
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24);
+}
+
+/* ==========================================================================
+   SCROLL CRAFT Y TABLAS 100% RESPONSIVE
+   ========================================================================== */
 
 /* Capas vivas al hacer scroll (Scroll Craft) */
 .revelar-scroll {

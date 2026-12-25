@@ -24,8 +24,8 @@ Cuando alguien envíe el link del sitio web por WhatsApp, Telegram, Discord, Lin
 
 - **Imagen OG (`og-image.png` o `og-image.jpg`):**
   - Tamaño estándar: **`1200 × 630 px`** (relación `1.91:1`).
-  - Debe mostrar el nombre del sitio/producto, una frase de valor clara y la identidad visual de la marca (puedes generarla directamente con [`scripts/generar-og.mjs`](../scripts/generar-og.mjs)).
-  - Usa **URLs absolutas** cuando estén en producción (`https://tudominio.com/og-image.png`) o configuradas vía variable de entorno (`NEXT_PUBLIC_SITE_URL` / `SITE_URL`).
+  - Debe mostrar el nombre del sitio/producto, una frase de valor clara y los **colores reales de la paleta elegida** en [`01-descubrimiento-y-marca.md`](./01-descubrimiento-y-marca.md) (puedes generarla directamente con `node scripts/generar-og.mjs --paleta <id-paleta> --titulo "..." --subtitulo "..."` en [`scripts/generar-og.mjs`](../scripts/generar-og.mjs)).
+  - Usa **URLs absolutas** cuando estén en producción (`https://tudominio.com/og-image.png`) o configuradas vía variable de entorno (`PUBLIC_SITE_URL`, `NEXT_PUBLIC_SITE_URL` o `VITE_SITE_URL`).
 
 - **Metatags sociales obligatorios en `<head>`:**
   ```html

@@ -25,7 +25,7 @@ Para **evitar escribir código repetido** y **evitar crear código nuevo inneces
 - **Busca antes de crear:** Antes de escribir una función, clase o componente nuevo, revisa `CONTEXTO.md` y el código existente. Si ya existe algo similar, **extiéndelo o parametriza la clase existente**.
 - **Usa Clases y Herencia/Composición:**
   - **Servicios HTTP / API:** Crea una clase base `ServicioBase` (o `ApiClient`) que centralice `fetch`, manejo de errores, cabeceras, timeouts y tokens. Las entidades (`ServicioUsuarios`, `ServicioProductos`) heredan o componen a partir de ella.
-  - **Gestor de Notificaciones / UI:** Crea una clase `GestorNotificaciones` o `ControladorModal` reutilizable en lugar de repetir lógica de apertura/cierre en cada pantalla.
+  - **Componentes UI Reutilizables:** Usa o extiende las clases de [`plantillas/componentes-ui.js`](../plantillas/componentes-ui.js) (`ControladorNavigationDrawer`, `CampoContrasena`, `GestorNotificaciones`, `ModalConfirmacion`) en lugar de duplicar lógica de menús, contraseñas, toasts o modales.
   - **Modelos y Validadores:** Encapsula validaciones de formularios, formateadores de moneda/fecha y reglas de negocio en clases o módulos de dominio (`ValidadorFormulario`, `FormateadorDatos`).
 - **Limpieza estricta:**
   - Elimina inmediatamente imports no usados, variables muertas, archivos de prueba sobrantes y código comentado obsoleto.
@@ -92,8 +92,10 @@ STRIPE_SECRET_KEY=""
 # ==========================================
 # SEO Y ANALÍTICA
 # ==========================================
-NEXT_PUBLIC_SITE_URL="https://tudominio.com"
-NEXT_PUBLIC_GA_ID=""
+# Usa PUBLIC_SITE_URL (genérico/Astro), NEXT_PUBLIC_SITE_URL (Next.js) o VITE_SITE_URL (Vite)
+PUBLIC_SITE_URL="https://tudominio.com"
+PUBLIC_OG_IMAGE_URL="https://tudominio.com/og-image.png"
+PUBLIC_GA_ID=""
 ```
 
-> **Regla de seguridad:** Nunca coloques claves privadas (`SECRET`, `PRIVATE`, `DATABASE_URL`) con prefijos públicos (`NEXT_PUBLIC_`, `VITE_`, `PUBLIC_`).
+> **Regla de seguridad:** Nunca coloques claves privadas (`SECRET`, `PRIVATE`, `DATABASE_URL`) con prefijos públicos (`NEXT_PUBLIC_`, `VITE_`, `PUBLIC_`). Ver [`10-ciberseguridad-y-auditoria.md`](./10-ciberseguridad-y-auditoria.md).

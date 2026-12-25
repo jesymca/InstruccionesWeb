@@ -1,6 +1,6 @@
-# 01 — Descubrimiento, Marca y *Taste* (Referencias de Diseño)
+# 01 — Descubrimiento, Marca, Gama de Colores y *Taste*
 
-> **Objetivo:** Evitar que el sitio parezca hecho por IA desde el minuto cero. Antes de generar código, define el carácter, el estilo y la paleta junto con el usuario.
+> **Objetivo:** Evitar que el sitio parezca hecho por IA desde el minuto cero y erradicar el sesgo de generar todas las webs en color verde o morado genérico. Antes de generar código, define el carácter, el estilo y una paleta cromática deliberada junto con el usuario.
 
 ---
 
@@ -17,24 +17,47 @@ Si el usuario no lo ha especificado en su primer mensaje, **detente y pregunta**
    - **Corporativo / Institucional** (confianza, servicios, contacto).
 
 2. **Gama de colores deseada:**
-   - Pregunta qué colores representan su marca o qué sensación busca (ej. sobrio, vibrante, cálido, oscuro técnico, minimalista claro).
-   - **Si el usuario no sabe qué elegir**, propón **3 opciones concretas con códigos HEX** adaptadas a su rubro, por ejemplo:
-     - *Editorial Cálido:* Crema `#FAF8F5`, Tinta `#18181B`, Terracota `#C85A32`, Oliva `#4A5D4E`.
-     - *Técnico Preciso (Dark):* Carbón `#0B0D10`, Pizarra `#141820`, Blanco hueso `#F3F4F6`, Esmeralda `#10B981`.
-     - *Corporativo Moderno:* Blanco puro `#FFFFFF`, Azul medianoche `#0F172A`, Cian acero `#0284C7`, Gris frío `#F1F5F9`.
+   - Pregunta qué colores representan su marca o qué sensación busca (ej. editorial cálido, corporativo azul, industrial oscuro, lujo sobrio, minimalista suizo, vibrante creativo).
+   - **Si el usuario no tiene preferencia**, propón siempre **3 opciones de familias cromáticas distintas** tomadas del catálogo de la sección 2 (nunca repitas el mismo color en todos los proyectos).
 
 3. **Activos existentes:**
    - Pregunta si ya tiene logotipo, `favicon.svg` o imágenes propias para usarlas en lugar de generar placeholders.
 
 ---
 
-## 2. Extra #1: *Taste* (Referencias de Diseño)
+## 2. Regla Anti-Monocultivo Cromático y Gama de Colores Curada
+
+> **PROHIBIDO el "verde por defecto" o "morado neón por defecto":**
+> - **NO** reutilices tonos verdes (`#0F766E`, `#10B981`) por inercia ni dejes tokens de plantilla sin personalizar. El verde solo se usa cuando el rubro o la marca del usuario lo justifican (botánica, agro, salud ambiental, sostenibilidad).
+> - **NO** uses fondos oscuros con degradados morado/índigo neón típicos de plantillas genéricas de IA.
+
+Elige una paleta de esta **Gama Curada de 8 Paletas** (o construye una equivalente con contraste WCAG AA ≥ `4.5:1`) y aplícala de forma coherente en `tokens.css` (`data-paleta`), `site.webmanifest`, `favicon.svg`, `<meta name="theme-color">` y `scripts/generar-og.mjs`:
+
+| Identificador (`data-paleta`) | Estilo / Rubro ideal | Fondo | Superficie | Texto | Acento principal |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`editorial-terracota`** | Editorial, gastronomía, estudio creativo | `#FAF8F5` | `#FFFFFF` | `#18181B` | `#C85A32` (Terracota) |
+| **`corporativo-cobalto`** | B2B, consultoría, SaaS institucional | `#F8FAFC` | `#FFFFFF` | `#0F172A` | `#1D4ED8` (Azul Cobalto) |
+| **`industrial-ambar`** | Ingeniería, logística, dev-tools oscuros | `#0B0D10` | `#141820` | `#F3F4F6` | `#D97706` (Ámbar / Oro técnico) |
+| **`lujo-burdeos`** | Moda, inmobiliaria premium, cultura | `#FBF9F6` | `#FFFFFF` | `#1F171A` | `#881337` (Burdeos / Vino) |
+| **`fintech-oceano`** | Fintech, analítica, ciberseguridad | `#09111E` | `#101D32` | `#F1F5F9` | `#0284C7` (Cian Acero) |
+| **`estudio-carmesi`** | Agencias, eventos, producto digital | `#121215` | `#1B1B20` | `#FAFAFA` | `#E11D48` (Carmesí vivo) |
+| **`monocromo-suizo`** | Arquitectura, portfolio minimalista | `#FFFFFF` | `#F4F4F5` | `#09090B` | `#18181B` (Tinta negra) |
+| **`botanico-oliva`** | Agro, bienestar, eco *(solo si aplica al rubro)* | `#F7F7F2` | `#FFFFFF` | `#1C241E` | `#3F6212` (Oliva profundo) |
+
+### Regla de proporción cromática (`60 / 30 / 10`)
+- **60% Neutro base** (fondo principal y aire visual).
+- **30% Superficies y tipografía** (tarjetas, bordes finos `1px`, jerarquía de texto).
+- **10% Color de acento** (CTA principal, enlaces activos, foco de teclado e indicadores clave — nunca pintes toda la pantalla con el color de acento).
+
+---
+
+## 3. Extra #1: *Taste* (Referencias de Diseño)
 
 Un sitio hecho por IA se delata en 2 segundos por sus clichés. **Elimina estos patrones por defecto:**
 
 | ❌ Cliché típico de IA (Prohibido) | ✅ Criterio *Taste* (Profesional) |
 | :--- | :--- |
-| Fondo oscuro + degradado morado/azul neón genérico | Paleta intencional con máximo 1 color de acento fuerte y neutros calibrados |
+| Todas las webs en verde esmeralda o morado neón por defecto | Paleta intencional elegida entre una gama variada y acorde a la marca |
 | 3 tarjetas idénticas en fila con icono en círculo arriba | Layouts asimétricos (Bento, editorial, split-screen, listas con ritmo) |
 | Tipografía genérica sin contraste (`Inter` para todo en el mismo peso) | Pareja tipográfica con carácter (ej. Display con personalidad + Sans legible o Mono para datos) |
 | Textos de relleno robóticos ("Potencia tu futuro con IA revolucionaria") | Copy concreto, directo, orientado a beneficios reales y en español natural |
@@ -43,7 +66,7 @@ Un sitio hecho por IA se delata en 2 segundos por sus clichés. **Elimina estos 
 
 ---
 
-## 3. Reglas de Tipografía y Ritmo Visual
+## 4. Reglas de Tipografía y Ritmo Visual
 
 - **Escala tipográfica clara:** El `h1` debe dominar visualmente (ej. `clamp(2.25rem, 5vw, 4.25rem)` con `letter-spacing: -0.03em` y `line-height: 1.05`).
 - **Ancho de lectura:** Los párrafos descriptivos no deben superar `60ch–68ch` para que sean cómodos de leer.

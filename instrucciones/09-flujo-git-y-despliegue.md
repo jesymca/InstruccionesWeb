@@ -32,8 +32,8 @@ git checkout avance
 1. **Nunca dejes cambios sueltos sin commit** al finalizar una tarea o responder al usuario (salvo que el usuario pida explícitamente no hacer commit/push).
 2. **Verifica antes de hacer commit:**
    - Que `CONTEXTO.md` y `BITACORA.md` estén actualizados.
-   - Que no haya archivos `.env` con secretos ni `node_modules/` incluidos.
-   - Que el build y Playwright estén en verde si se modificó código del sitio.
+   - Que no haya archivos `.env` con secretos, `node_modules/` ni código ofensivo/CLI externo en el bundle.
+   - Que el build, el checklist de [`10-ciberseguridad-y-auditoria.md`](./10-ciberseguridad-y-auditoria.md) y Playwright estén en verde si se modificó código del sitio.
 3. **Mensajes de commit claros en español** (formato *Conventional Commits*):
    - `feat: agregar sección de precios responsive y toggle de moneda`
    - `fix: corregir desbordamiento horizontal de tabla en móvil 390px`

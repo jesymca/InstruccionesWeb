@@ -25,7 +25,9 @@
 
 ---
 
-## 2. Seguridad y Privacidad (Listo para Producción)
+## 2. Seguridad y Privacidad (Resumen — Ver Módulo 10 Completo)
+
+> Para la auditoría de ciberseguridad completa (checklist OWASP Top 10 y metodología defensiva referenciada en Decepticon para staging autorizado), consulta obligatoriamente [`10-ciberseguridad-y-auditoria.md`](./10-ciberseguridad-y-auditoria.md).
 
 1. **Cabeceras de seguridad HTTP:** Configura en tu servidor/hosting (`next.config`, `vercel.json`, `nginx` o middleware):
    - `X-Content-Type-Options: nosniff`
@@ -35,8 +37,8 @@
 2. **Validación doble (Cliente + Servidor):**
    - Todo formulario valida en el cliente (feedback inmediato) **y** en el servidor mediante esquemas estrictos (ej. Zod, Valibot, Pydantic).
    - Aplica *rate limiting* y protección anti-spam (*honeypot* o Turnstile) en endpoints públicos (login, registro, contacto).
-3. **Cero exposición de secretos:**
-   - Revisa que ninguna clave privada (`SECRET`, `KEY`, `DATABASE_URL`) aparezca en el bundle del navegador.
+3. **Cero exposición de secretos ni herramientas ofensivas:**
+   - Revisa que ninguna clave privada (`SECRET`, `KEY`, `DATABASE_URL`) ni herramientas ofensivas/CLI externas aparezcan en el bundle del navegador.
 
 ---
 
